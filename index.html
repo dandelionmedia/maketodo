@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한 달 체크표</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <h1 id="month"></h1>
+      <nav aria-label="달 이동">
+        <button type="button" class="btn icon" id="prev" aria-label="이전 달">‹</button>
+        <button type="button" class="btn" id="this-month">이번 달</button>
+        <button type="button" class="btn icon" id="next" aria-label="다음 달">›</button>
+      </nav>
+    </header>
+
+    <p class="notice" id="load-error" role="alert" hidden></p>
+
+    <section class="empty" id="empty" hidden>
+      <h2>이 달에 매일 할 일을 적어 보세요</h2>
+      <p>한 번 적어 두면 1일부터 말일까지 날마다 체크할 수 있습니다.</p>
+    </section>
+
+    <section class="today" id="today" aria-labelledby="today-title" hidden>
+      <div class="today-head">
+        <h2 id="today-title"></h2>
+        <p id="today-count"></p>
+      </div>
+      <ul id="today-list"></ul>
+    </section>
+
+    <form class="add" id="add" novalidate>
+      <label for="add-title">매일 할 일</label>
+      <div class="add-row">
+        <input id="add-title" maxlength="60" autocomplete="off" placeholder="예: 물 2리터 마시기" aria-describedby="add-error">
+        <button type="submit" class="btn primary">추가</button>
+        <button type="button" class="btn" id="import" hidden>지난달 항목 가져오기</button>
+      </div>
+      <p class="error" id="add-error" role="alert"></p>
+    </form>
+
+    <section class="sheet" id="sheet" aria-label="한 달 체크표" hidden>
+      <table id="table"></table>
+    </section>
+
+    <footer>
+      <p>기록은 이 브라우저에만 저장됩니다. 사이트 데이터를 지우면 사라지니 가끔 백업해 두세요.</p>
+      <div class="backup">
+        <button type="button" class="btn" id="backup-save">백업 파일 저장</button>
+        <button type="button" class="btn" id="backup-open">백업 불러오기</button>
+        <input type="file" id="backup-file" accept=".json,application/json" aria-label="백업 파일" hidden>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-heading">
+    <form id="edit" novalidate>
+      <h2 id="edit-heading">할 일 수정</h2>
+      <label for="edit-title">이름</label>
+      <input id="edit-title" maxlength="60" autocomplete="off" aria-describedby="edit-error">
+      <p class="error" id="edit-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn danger" id="edit-delete">삭제</button>
+        <span class="grow"></span>
+        <button type="button" class="btn" id="edit-cancel">취소</button>
+        <button type="submit" class="btn primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-heading" aria-describedby="confirm-text">
+    <form method="dialog">
+      <h2 id="confirm-heading">할 일을 삭제할까요?</h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <span class="grow"></span>
+        <button class="btn" value="no">취소</button>
+        <button class="btn danger solid" value="yes">삭제</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="restore-dialog" aria-labelledby="restore-heading" aria-describedby="restore-text">
+    <form method="dialog">
+      <h2 id="restore-heading">백업을 불러올까요?</h2>
+      <p id="restore-text"></p>
+      <div class="actions">
+        <span class="grow"></span>
+        <button class="btn" value="no">취소</button>
+        <button class="btn primary" value="yes">불러오기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" popover="manual"></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

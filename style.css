@@ -1,0 +1,159 @@
+/* 글꼴은 폴더에 함께 있어 인터넷 없이도 보인다. 명조 파일에는 날짜에 쓰는 숫자와 글자만 들어 있다. */
+@font-face { font-family: Pretendard; src: url(fonts/PretendardVariable.woff2) format("woff2"); font-weight: 45 920; font-display: swap; }
+@font-face { font-family: "Date Serif"; src: url(fonts/NotoSerifKR-date.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --bg: #f0f0f3;
+  --paper: #ffffff;
+  --ink: #211c24;
+  --muted: #67616c;
+  --line: #e0dee4;
+  --box: #928b98;          /* 빈 체크 칸과 입력 칸 테두리 */
+  --accent: #6a1b38;       /* 체크, 연속 일수, 주요 버튼 */
+  --accent-hover: #7f2546;
+  --on-accent: #ffffff;
+  --ribbon: #ecd7df;       /* 연달아 체크한 날을 잇는 띠 */
+  --today-col: #f8f3f5;
+  --panel: #45122a;        /* 오늘 목록 */
+  --panel-ink: #fbf3f6;
+  --panel-muted: #d3aebc;
+  --panel-line: #6b3049;
+  --sat: #3d5a8c;
+  --sun: #a92f3f;
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.4L17.2 9'/%3E%3C/svg%3E");
+  --check-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23371021' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.4L17.2 9'/%3E%3C/svg%3E");
+  --cell: 31px;
+  --name: 228px;
+  --date-font: "Date Serif", "Noto Serif KR", "Nanum Myeongjo", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131115; --paper: #1b181e; --ink: #eeeaf0; --muted: #a8a0ae; --line: #322d37; --box: #7e7686;
+    --accent: #e3a0b7; --accent-hover: #efb8ca; --on-accent: #371021; --ribbon: #4c2838; --today-col: #251f27;
+    --panel: #3a1225; --panel-line: #5d2c42; --sat: #9db6e4; --sun: #f0949f; --check: var(--check-dark);
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ul { margin: 0; padding: 0; }
+h2 { font-weight: 600; letter-spacing: -.02em; }
+ul { list-style: none; }
+button, input { font: inherit; letter-spacing: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+main { max-width: 1264px; margin: 0 auto; padding: 48px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
+.btn { min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.btn:hover:enabled { border-color: var(--box); }
+.btn:disabled { color: var(--muted); cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.danger { color: var(--sun); }
+.btn.danger.solid { background: var(--sun); border-color: var(--sun); color: var(--paper); font-weight: 600; }
+.link { flex: none; min-height: 28px; padding: 0 2px; border: 0; background: none; color: var(--muted); font-size: 14px; }
+.link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+.top { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+.top h1 { font: 500 52px/1.1 var(--date-font); letter-spacing: -.03em; }
+.top h1 .year { font-size: 24px; letter-spacing: -.01em; color: var(--muted); }
+.top nav { display: flex; }
+.top nav .btn { border-radius: 0; margin-left: -1px; }
+.top nav .btn:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.top nav .btn:last-child { border-radius: 0 6px 6px 0; }
+.top nav .btn:hover:enabled, .top nav .btn:focus-visible { position: relative; z-index: 1; }
+.btn.icon { width: 46px; padding: 0; font-size: 22px; line-height: 1; }
+.notice { padding: 14px 18px; border: 1px solid var(--sun); border-radius: 6px; background: var(--paper); }
+.empty h2 { font-size: 24px; line-height: 1.35; }
+.empty p { margin-top: 6px; color: var(--muted); }
+
+/* 체크 칸: 빈 칸은 가는 원, 체크하면 채우고 체크 표시를 넣는다. 미래 칸은 점 */
+input[type=checkbox] { appearance: none; -webkit-appearance: none; margin: 0; display: grid; place-items: center; cursor: pointer; }
+input[type=checkbox]::before { content: ""; width: var(--mark); height: var(--mark); border: 1px solid var(--box); border-radius: 50%; }
+input[type=checkbox]:hover:enabled::before { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+input[type=checkbox]:checked::before { background: var(--accent) var(--check) center / 100%; border-color: var(--accent); }
+input[type=checkbox]:disabled { cursor: default; }
+input[type=checkbox]:disabled:not(:checked)::before { width: 4px; height: 4px; border: 0; background: var(--line); }
+
+.today { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 16px 40px; padding: 30px 36px; border-radius: 10px; background: var(--panel); color: var(--panel-ink); }
+.today-head h2 { font: 500 25px/1.35 var(--date-font); }
+.today-head p { margin-top: 6px; color: var(--panel-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.today ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 0 36px; }
+.today label { display: flex; align-items: center; gap: 14px; height: 100%; min-height: 54px; padding: 8px 0; font-size: 18px; line-height: 1.4; cursor: pointer; }
+.today input { --mark: 28px; flex: none; width: 30px; height: 30px; border-radius: 50%; }
+.today input:focus-visible { outline-color: var(--panel-ink); }
+.today input::before { border-color: var(--panel-muted) !important; }
+.today input:hover::before { box-shadow: 0 0 0 1px var(--panel-muted) !important; }
+.today input:checked::before { background: var(--panel-ink) var(--check-dark) center / 100%; border-color: var(--panel-ink) !important; }
+.today input:checked + span { color: var(--panel-muted); }
+
+.add label, dialog label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.add-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.add input, dialog input { min-height: 44px; padding: 8px 14px; border: 1px solid var(--box); border-radius: 6px; background: var(--paper); }
+.add input:focus, dialog input:focus { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: 0; }
+::placeholder { color: var(--muted); opacity: 1; }
+.add input { flex: 0 1 380px; min-width: 0; }
+.error { color: var(--sun); }
+.error:not(:empty) { margin-top: 8px; }
+
+/* 표: 항목 열은 고정하고 날짜만 가로로 스크롤한다. position은 오늘 열 위치 계산의 기준이다 */
+.sheet { position: relative; isolation: isolate; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: max-content; min-width: 100%; }
+th, td { position: relative; width: var(--cell); padding: 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: center; }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { padding: 14px 0 10px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+thead b { display: block; font-weight: 500; font-size: 15px; }
+thead small { font-size: 13px; color: var(--muted); }
+thead .sat, thead .sat small { color: var(--sat); }
+thead .sun, thead .sun small { color: var(--sun); }
+.is-today { background: var(--today-col); }
+thead .is-today b { font-weight: 800; }
+thead .is-today { box-shadow: inset 0 3px var(--accent); }
+td input { --mark: 22px; position: relative; z-index: 1; width: 100%; height: 68px; }
+td input:focus-visible { outline-offset: -3px; border-radius: 6px; }
+td.linked::before { content: ""; position: absolute; top: 50%; left: -50%; right: 50%; height: 22px; transform: translateY(-50%); background: var(--ribbon); }
+.name { position: sticky; left: 0; z-index: 2; width: var(--name); padding: 10px 12px 10px 20px; border-right: 1px solid var(--line); background: var(--paper); text-align: left; }
+thead .name { font-weight: 500; font-size: 14px; color: var(--muted); }
+.name-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.name .title { font-weight: 600; line-height: 1.4; padding-top: 2px; }
+.stats { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.streak { color: var(--accent); font-weight: 600; }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 14px; color: var(--muted); }
+.backup { display: flex; flex-wrap: wrap; gap: 8px; }
+.backup .btn { color: var(--ink); }
+
+dialog { width: min(420px, calc(100vw - 32px)); padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 64px rgb(30 8 18 / .28); }
+dialog::backdrop { background: rgb(28 10 19 / .55); }
+dialog h2 { font-size: 21px; margin-bottom: 16px; }
+dialog input { width: 100%; }
+.actions { display: flex; gap: 8px; margin-top: 24px; }
+.grow { flex: 1; }
+.toast { position: fixed; inset: auto auto 28px 50%; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100vw - 32px); padding: 13px 20px; border: 0; border-radius: 6px; background: var(--ink); color: var(--bg); font-size: 15px; }
+
+@media (max-width: 700px) {
+  :root { --cell: 40px; --name: 136px; }
+  main { padding: 24px 16px 40px; gap: 22px; }
+  .top { gap: 8px; align-items: center; }
+  .top h1 { font-size: 34px; }
+  .top h1 .year { font-size: 15px; }
+  .top nav .btn { padding-inline: 12px; }
+  .top nav .btn.icon { width: 40px; padding: 0; }
+  .today { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 20px 12px; }
+  .today-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+  .today-head h2 { font-size: 21px; }
+  .today-head p { margin: 0; }
+  .today li + li { border-top: 1px solid var(--panel-line); }
+  .empty h2 { font-size: 21px; }
+  .add input { flex-basis: 180px; flex-grow: 1; }
+  .name { padding: 10px 8px 10px 12px; }
+  .name-row { display: block; }
+  .link { margin-left: 6px; }
+  td input { height: 92px; }
+}
